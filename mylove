@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Penguin 🐧❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    min-height:100vh;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #ff5f9e, #8e2de2);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  .card {
+    max-width: 90%;
+    width: 500px;
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px hotpink;
+  }
+
+  h1 {
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px pink;
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin: 20px 0;
+  }
+
+  .btns {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff007f, #ff8c00);
+    color: white;
+    box-shadow: 0 0 10px hotpink;
+  }
+
+  .heart {
+    position:absolute;
+    font-size:22px;
+    animation: float 5s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh); opacity:0; }
+    100% { transform: translateY(-10vh); opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hey My Penguin 🐧❤️</h1>
+  <p id="question">Ready for a small love game?</p>
+  <div class="btns">
+    <button onclick="yes()">YES 😚</button>
+    <button onclick="no()">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    "Do you remember 19 January 2026, Monday? 💖",
+    "Can I gift you pink tulips 🌷 & white lilies 🤍 forever?",
+    "Will you share Snickers 🍫 & Kinder Joy 🍬 with me?",
+    "Can we eat pizza 🍕 together forever?",
+    "Will you be my Valentine today and always? ❤️"
+  ];
+
+  let index = 0;
+
+  function yes() {
+    if(index < questions.length - 1) {
+      index++;
+      document.getElementById("question").innerText = questions[index];
+      burstHearts();
+    } else {
+      document.getElementById("card").innerHTML = `
+        <h1>She Said YES 😭❤️</h1>
+        <p>My Penguin, you just made my heart melt forever 💖</p>
+      `;
+      setInterval(burstHearts, 300);
+    }
+  }
+
+  function no() {
+    alert("No is not allowed for my Penguin 😤❤️");
+  }
+
+  function burstHearts() {
+    for(let i=0;i<8;i++){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random()*100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  }
+</script>
+
+</body>
+</html>
